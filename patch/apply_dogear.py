@@ -199,11 +199,11 @@ def main() -> None:
     settings = root / "src" / "SettingsList.h"
     settings_src = replace_once(
         settings.read_text(encoding="utf-8"),
-        "  // Touch boards without a home key have no button for these shortcuts.\n",
+        "  // Touch boards without a home key have no button for these shortcuts",
         "  if (!BoardConfig::hasTouch()) {  // dog-ear: button-only boards can put it on Power too\n"
         "    options.push_back({StrId::STR_BOOKMARK_OPTION, CrossPointSettings::PWR_BOOKMARK});\n"
         "  }\n"
-        "  // Touch boards without a home key have no button for these shortcuts.\n",
+        "  // Touch boards without a home key have no button for these shortcuts",
         "power button option")
     settings_src = replace_once(
         settings_src,
